@@ -657,7 +657,7 @@ In the remaining cases, atp is monomorphic (no TpVars):
 	if i > 0 then
 	  Lam(ntp,mtupleconstr (i-1))
 	else
-	  Lam(Ar(ltp,ntp),mtupleconstrap l (DB(0)))
+	  Lam(ltp,mtupleconstrap l (DB(0)))
       in
       let r = List.fold_left (fun r m -> Ap(r,m)) (mtupleconstr l) (n::ml) in
       (r,Ar(ltp,ntp))
