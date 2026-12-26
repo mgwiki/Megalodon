@@ -952,6 +952,9 @@ let rec tmsubst m j n =
   | Lam(a,m1) -> Lam(a,tmsubst m1 (j+1) n)
   | Imp(m1,m2) -> Imp(tmsubst m1 j n,tmsubst m2 j n)
   | All(a,m1) -> All(a,tmsubst m1 (j+1) n)
+  | TTpAp(m1,a) -> TTpAp(tmsubst m1 j n,a)
+  | TTpLam(m1) -> TTpLam(tmsubst m1 j (tmtpshift 0 1 n))
+  | TTpAll(m1) -> TTpAll(tmsubst m1 j (tmtpshift 0 1 n))
   | _ -> m
 
 let rec free_tpvar_in_tp_p a j =
@@ -979,6 +982,9 @@ let rec free_in_tm_p m j =
   | Lam(a,m1) -> free_in_tm_p m1 (j+1)
   | Imp(m1,m2) -> free_in_tm_p m1 j || free_in_tm_p m2 j
   | All(a,m1) -> free_in_tm_p m1 (j+1)
+  | TTpAp(m1,a) -> free_in_tm_p m1 j
+  | TTpLam(m1) -> free_in_tm_p m1 j
+  | TTpAll(m1) -> free_in_tm_p m1 j
   | _ -> false
 
 (** check if a term is beta eta normal (not delta; defns can appear) **)
